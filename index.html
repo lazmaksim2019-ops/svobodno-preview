@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7f1">
+  <meta name="referrer" content="no-referrer">
+  <title>СВОБОДНО.online — живая витрина вашего салона</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Playfair+Display:ital,wght@0,600..700;1,600&amp;display=swap">
+  <style>
+    :root {
+      --cream: #fbf7f1;
+      --ink: #241c13;
+      --accent: #dd5f24;
+      --paper: #fffdf9;
+      --muted: #645548;
+      --line: #dfd1c3;
+      --display: "Playfair Display", Georgia, serif;
+      --ui: Manrope, system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font: 500 16px/1.5 var(--ui); }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .shell { width: min(calc(100% - 32px), 1280px); margin-inline: auto; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      min-height: 46px; padding: 10px 20px; border: 1px solid transparent; border-radius: 10px;
+      background: var(--accent); color: #fff; font-size: 14px; font-weight: 800; text-align: center;
+    }
+    .button:hover { border-color: var(--ink); }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .header-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 10px; padding-block: 10px 6px; }
+    .brand { justify-self: start; font: 700 clamp(18px, 3.8vw, 25px)/1 var(--display); letter-spacing: -.045em; white-space: nowrap; }
+    .brand span { font: 800 .49em var(--ui); letter-spacing: 0; }
+    .brand .brand-dot { color: var(--accent); }
+    .site-nav { grid-area: 2 / 1 / auto / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 5px; }
+    .site-nav a, .sign-in { display: inline-grid; place-items: center; min-height: 38px; font-size: 11px; font-weight: 800; }
+    .site-nav a:hover, .sign-in:hover, .demo-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .header-actions { display: flex; align-items: center; gap: 9px; justify-self: end; }
+    .header-actions .button { min-height: 40px; padding: 8px 10px; font-size: 11px; white-space: nowrap; }
+    .hero { display: grid; grid-template-areas: "intro" "demo" "actions"; gap: 26px; padding-block: 30px 36px; }
+    .intro { grid-area: intro; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; font-size: 10px; font-weight: 800; letter-spacing: .09em; }
+    .eyebrow::before { content: ""; flex: 0 0 18px; height: 2px; background: var(--accent); }
+    h1 { margin: 0; font: 700 clamp(38px, 4.2vw, 58px)/1.05 var(--display); letter-spacing: -.045em; text-wrap: balance; }
+    h1 em { color: var(--accent); font-weight: 600; }
+    h1 span { white-space: nowrap; }
+    .lede { max-width: 49ch; margin: 16px 0 0; color: var(--muted); font-size: clamp(14px, 1.25vw, 17px); }
+    .actions { grid-area: actions; }
+    .benefits { display: grid; gap: 9px; margin: 0 0 22px; padding: 0; list-style: none; font-size: 14px; font-weight: 700; }
+    .benefits li { display: flex; gap: 9px; align-items: baseline; }
+    .benefits li span { color: var(--accent); font-size: 17px; font-weight: 800; }
+    .hero-cta { min-height: 52px; }
+    .showcase { grid-area: demo; width: min(100%, 374px); margin: 0; justify-self: center; scroll-margin-top: 12px; }
+    .showcase figcaption { margin-top: 13px; color: var(--muted); font-size: 12px; font-weight: 700; text-align: center; }
+    .notes { grid-area: notes; display: none; align-self: center; gap: 10px; }
+    .note { padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .note h2 { margin: 0 0 5px; font: 700 18px/1.2 var(--display); }
+    .note p { margin: 0; color: var(--muted); font-size: 13px; }
+    .demo-links { margin: 0; padding: 0; list-style: none; }
+    .demo-links li + li { border-top: 1px solid var(--line); }
+    .demo-links a { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding-block: 8px; font-size: 12px; font-weight: 800; }
+    .demo-links a span { color: var(--accent); font-size: 15px; }
+    .phone {
+      position: relative; display: flex; flex-direction: column; width: 100%; height: 660px;
+      overflow: hidden; border: 10px solid var(--ink); border-radius: 40px;
+      background: var(--paper); box-shadow: 0 18px 40px rgb(36 28 19 / 16%), 0 2px 6px rgb(36 28 19 / 10%);
+    }
+    .phone::before {
+      content: ""; position: absolute; top: 5px; left: 50%; transform: translateX(-50%);
+      width: 64px; height: 11px; border-radius: 999px; background: var(--ink);
+    }
+    .phone-display { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+    .ios-status {
+      display: flex; flex-shrink: 0; align-items: center; justify-content: space-between;
+      padding: 16px 28px 6px 28px;
+    }
+    .ios-icons { display: flex; align-items: center; gap: 4px; }
+    .phone svg { display: block; max-width: 100%; max-height: 100%; }
+    .phone-top {
+      display: flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 7px;
+      padding: 21px 0 6px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .17em;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.5s ease-out 3; }
+    .phone-tabs {
+      display: grid; flex-shrink: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px;
+      margin: 0 12px 9px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream);
+    }
+    .phone-tabs button { min-height: 34px; padding: 4px 2px; border: 0; border-radius: 8px; background: transparent; font-size: 12px; font-weight: 800; }
+    .phone-tabs [aria-selected="true"] { background: var(--accent); }
+    .phone-screen { position: relative; flex: 1; min-height: 0; background: var(--cream); }
+    .phone-screen iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--cream); }
+    .cabinet-loading { position: absolute; inset: 0 0 auto; margin: 12px; color: var(--muted); font-size: 12px; text-align: center; }
+    .home-indicator {
+      position: absolute; inset: auto 0 5px; width: 92px; height: 4px; margin-inline: auto;
+      border-radius: 999px; background: var(--ink); pointer-events: none;
+    }
+    @media (forced-colors: active) {
+      .phone-tabs [aria-selected="true"] { border: 2px solid Highlight; color: Highlight; }
+    }
+    @keyframes pulse { from { box-shadow: 0 0 0 0 var(--accent); } to { box-shadow: 0 0 0 6px transparent; } }
+    .marquee { display: flex; overflow: hidden; align-items: stretch; background: var(--accent); }
+    .marquee-window { flex: 1; min-width: 0; overflow: hidden; }
+    .marquee-track { display: flex; width: max-content; animation: ticker 32s linear infinite paused; }
+    .marquee-list {
+      display: flex; justify-content: space-around; align-items: center; gap: 18px; min-width: 100vw;
+      margin: 0; padding: 10px 9px; list-style: none; white-space: nowrap;
+      font-size: 11px; font-weight: 800; letter-spacing: .12em;
+    }
+    .marquee-list li { display: flex; align-items: center; gap: 18px; }
+    .marquee-list li::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+    .marquee button { min-width: 44px; border: 0; border-left: 1px solid var(--ink); background: var(--accent); font-size: 14px; font-weight: 800; }
+    .marquee button:focus-visible { outline-offset: -4px; }
+    .marquee[data-paused="false"] .marquee-track { animation-play-state: running; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    .sticky-cta { display: none; }
+    .entering { animation: enter .4s ease-out both; }
+    @keyframes enter { from { opacity: .7; transform: translateY(8px); } }
+    @media (max-width: 359px) {
+      .site-nav a { font-size: 10px; }
+      .header-actions { gap: 7px; }
+      .header-actions .button { padding-inline: 7px; font-size: 10px; }
+    }
+    @media (min-width: 560px) {
+      .shell { width: min(calc(100% - 56px), 1280px); }
+      .site-nav { gap: 18px; justify-content: center; }
+      .site-nav a, .sign-in, .header-actions .button { font-size: 13px; }
+    }
+    @media (min-width: 761px) {
+      .hero { justify-items: center; }
+      .intro, .actions { width: min(100%, 540px); }
+    }
+    @media (min-width: 1100px) {
+      .header-row { grid-template-columns: 1fr auto 1fr; min-height: 73px; padding-block: 0; }
+      .site-nav { grid-area: auto; gap: clamp(15px, 1.8vw, 27px); }
+      .header-actions { gap: 18px; }
+      .header-actions .button { padding-inline: 16px; }
+      .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(330px, 400px) minmax(200px, 232px);
+        grid-template-rows: auto auto;
+        grid-template-areas: "intro demo notes" "actions demo notes";
+        justify-items: stretch;
+        gap: 22px clamp(22px, 3.2vw, 46px);
+        padding-block: 48px 44px;
+      }
+      .intro { align-self: end; }
+      .intro, .actions { width: 100%; }
+      .showcase, .notes { align-self: center; }
+      .notes { display: grid; }
+      .eyebrow { margin-bottom: 20px; }
+      .lede { margin-top: 22px; }
+    }
+    @media (max-width: 760px) {
+      body { padding-bottom: calc(67px + env(safe-area-inset-bottom)); scroll-padding-bottom: 80px; }
+      html { scroll-padding-bottom: calc(73px + env(safe-area-inset-bottom)); }
+      .hero-cta { width: 100%; }
+      .sticky-cta {
+        display: block; position: fixed; z-index: 2; inset: auto 0 0;
+        padding: 9px 16px calc(9px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line); background: var(--cream);
+      }
+      .sticky-cta .button { display: flex; max-width: 400px; margin-inline: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .entering, .live-dot, .marquee-track { animation: none; }
+      .marquee button, .marquee-list[aria-hidden="true"] { display: none; }
+      .marquee-track { width: auto; }
+      .marquee-list { flex-wrap: wrap; justify-content: center; gap: 4px 13px; min-width: 0; white-space: normal; }
+      .marquee-list li { gap: 13px; }
+      .marquee-list li:last-child::after { content: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="https://xn--90abh0bcbcr.online/">СВОБОДНО<span class="brand-dot">.</span><span>online</span></a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="https://xn--90abh0bcbcr.online/#how">Как это работает</a>
+        <a href="https://xn--90abh0bcbcr.online/#features">Возможности</a>
+        <a href="#demo">Демо</a>
+        <a href="https://xn--90abh0bcbcr.online/#support">Тарифы</a>
+        <a href="https://xn--90abh0bcbcr.online/#clients">Клиентам</a>
+      </nav>
+      <div class="header-actions">
+        <a class="sign-in" href="https://xn--90abh0bcbcr.online/login">Войти</a>
+        <a class="button" href="https://xn--90abh0bcbcr.online/register">Создать кабинет</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="intro">
+        <p class="eyebrow">ОНЛАЙН-ЗАПИСЬ ДЛЯ МАСТЕРОВ И САЛОНОВ</p>
+        <h1 id="hero-title">Клиенты записываются сами, вы <em>свободны</em> <span>от переписок</span></h1>
+        <p class="lede">Это не картинка. Перед вами настоящая витрина: попробуйте записаться, как ваш клиент.</p>
+      </div>
+
+      <figure class="showcase" id="demo" tabindex="-1">
+        <div class="phone">
+          <div class="phone-display">
+            <div class="ios-status" aria-hidden="true">
+              <span>9:41</span>
+              <span class="ios-island"></span>
+              <span class="ios-icons">
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M0 8h2.5v4H0zm4-2h2.5v6H4zm4-3h2.5v9H8zm4-3h2.5v12H12z"/></svg>
+                <svg width="15" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1 3.3a11 11 0 0 1 14 0M3.7 6a6.8 6.8 0 0 1 8.6 0m-5.9 2.6a2.7 2.7 0 0 1 3.2 0"/><circle cx="8" cy="11" r="1" fill="currentColor" stroke="none"/></svg>
+                <svg width="23" height="12" viewBox="0 0 24 12" fill="currentColor"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="17" height="8" rx="1.5"/><path d="M22 4v4a2 2 0 0 0 0-4z"/></svg>
+              </span>
+            </div>
+            <div class="phone-top"><span class="live-dot" aria-hidden="true"></span>ЖИВОЕ ДЕМО</div>
+            <div class="phone-tabs" role="tablist" aria-label="Экраны демо">
+              <button type="button" role="tab" id="tab-showcase" aria-controls="screen-showcase" aria-selected="false" tabindex="-1" disabled>Мастер</button>
+              <button type="button" role="tab" id="tab-salon" aria-controls="screen-salon" aria-selected="true">Салон</button>
+              <button type="button" role="tab" id="tab-cabinet" aria-controls="screen-cabinet" aria-selected="false" tabindex="-1" disabled>Кабинет</button>
+            </div>
+
+            <section class="phone-screen" id="screen-showcase" role="tabpanel" aria-labelledby="tab-showcase" hidden>
+              <iframe title="Демо-витрина мастера" data-src="https://xn--90abh0bcbcr.online/test-master" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+            </section>
+            <section class="phone-screen" id="screen-salon" role="tabpanel" aria-labelledby="tab-salon">
+              <iframe title="Демо-витрина салона" src="https://xn--90abh0bcbcr.online/demo-salon" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+            </section>
+            <section class="phone-screen" id="screen-cabinet" role="tabpanel" aria-labelledby="tab-cabinet" hidden>
+              <iframe title="Демо-кабинет" name="cabinetFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+              <p class="cabinet-loading" role="status">Открываем демо-кабинет…</p>
+              <form id="cabinet-entry" method="POST" action="https://xn--90abh0bcbcr.online/api/demo/enter" target="cabinetFrame" hidden></form>
+            </section>
+            <span class="home-indicator" aria-hidden="true"></span>
+          </div>
+        </div>
+        <figcaption>Вкладки: витрина мастера · витрина салона · демо-кабинет</figcaption>
+      </figure>
+
+      <div class="actions">
+        <ul class="benefits">
+          <li><span aria-hidden="true">✓</span>Запись в 2 касания, без регистрации</li>
+          <li><span aria-hidden="true">✓</span>Окна заполняются сами из листа ожидания</li>
+          <li><span aria-hidden="true">✓</span>Напоминания клиентам в Telegram и ВКонтакте</li>
+        </ul>
+        <a class="button hero-cta" href="https://xn--90abh0bcbcr.online/register">Создать кабинет бесплатно <span aria-hidden="true">→</span></a>
+      </div>
+
+      <aside class="notes" aria-label="О сервисе">
+        <section class="note">
+          <h2>Клиенты только ваши</h2>
+          <p>Это не каталог. На вашей странице только вы и ваши услуги, поэтому клиентов не уводят к конкурентам: кто пришёл к вам, тот записывается к вам.</p>
+        </section>
+        <section class="note">
+          <h2>399 ₽ в месяц, и всё включено</h2>
+          <p>Напоминания клиентам уже в тарифе, докупать модули не нужно. У DIKIDI то же самое выходит от 1 540 ₽ в месяц.</p>
+        </section>
+        <section class="note">
+          <h2>Открыть вживую</h2>
+          <ul class="demo-links">
+            <li><a href="https://xn--90abh0bcbcr.online/test-master">Демо-витрина мастера <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://xn--90abh0bcbcr.online/demo-salon">Демо-витрина салона <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://xn--90abh0bcbcr.online/login">Демо-кабинет <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <div class="marquee">
+      <div class="marquee-window">
+        <div class="marquee-track" id="marquee-track">
+          <ul class="marquee-list"><li>ПАРИКМАХЕР</li><li>СТИЛИСТ</li><li>МАНИКЮР</li><li>БРОВИСТ</li><li>КОСМЕТОЛОГ</li><li>МАССАЖИСТ</li><li>БАРБЕР</li><li>ТАТУ-МАСТЕР</li></ul>
+          <ul class="marquee-list" aria-hidden="true"><li>ПАРИКМАХЕР</li><li>СТИЛИСТ</li><li>МАНИКЮР</li><li>БРОВИСТ</li><li>КОСМЕТОЛОГ</li><li>МАССАЖИСТ</li><li>БАРБЕР</li><li>ТАТУ-МАСТЕР</li></ul>
+        </div>
+      </div>
+      <button type="button" id="marquee-toggle" aria-label="Пауза строки профессий" aria-pressed="false" aria-controls="marquee-track" hidden>Ⅱ</button>
+    </div>
+  </main>
+
+  <div class="sticky-cta">
+    <a class="button" href="https://xn--90abh0bcbcr.online/register">Создать кабинет бесплатно</a>
+  </div>
+
+  <script>
+    const tabs = [...document.querySelectorAll('.phone-tabs [role="tab"]')];
+
+    let cabinetStarted = false;
+
+    function selectTab(selected) {
+      for (const tab of tabs) {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', active);
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      }
+
+      const panel = document.getElementById(selected.getAttribute('aria-controls'));
+      const frame = panel.querySelector('iframe');
+      if (frame.dataset.src && !frame.hasAttribute('src')) {
+        frame.src = frame.dataset.src;
+      } else if (frame.name === 'cabinetFrame' && !cabinetStarted) {
+        cabinetStarted = true;
+        const loading = panel.querySelector('.cabinet-loading');
+        frame.addEventListener('load', () => { loading.hidden = true; }, { once: true });
+        panel.querySelector('form').submit();
+      }
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.disabled = false;
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        const destinations = {
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        const next = tabs[destinations[event.key]];
+        selectTab(next);
+        next.focus({ preventScroll: true });
+      });
+    });
+
+    const marqueeToggle = document.querySelector('#marquee-toggle');
+    const marquee = marqueeToggle.closest('.marquee');
+    marqueeToggle.addEventListener('click', () => {
+      const paused = marqueeToggle.getAttribute('aria-pressed') === 'false';
+      marqueeToggle.setAttribute('aria-pressed', paused);
+      marquee.dataset.paused = paused;
+      marqueeToggle.textContent = paused ? '▶' : 'Ⅱ';
+    });
+    marquee.dataset.paused = 'false';
+    marqueeToggle.hidden = false;
+
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          target.classList.add('entering');
+          observer.unobserve(target);
+        }
+      }, { threshold: .15 });
+      document.querySelectorAll('.actions, .note, .marquee').forEach((element) => observer.observe(element));
+    }
+  </script>
+</body>
+</html>

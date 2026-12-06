@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf7f1">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="same-origin">
   <title>СВОБОДНО.online — живая витрина вашего салона</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Playfair+Display:ital,wght@0,600..700;1,600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&amp;display=swap">
   <style>
     :root {
       --cream: #fbf7f1;
@@ -67,41 +68,156 @@
     .demo-links a { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding-block: 8px; font-size: 12px; font-weight: 800; }
     .demo-links a span { color: var(--accent); font-size: 15px; }
     .phone {
+      --line: #e3d5c0;
+      --tint: #fcebdf;
+      --gold: #f3c14e;
+      font: 400 14px/1.3 "Nunito Sans", system-ui, sans-serif;
       position: relative; display: flex; flex-direction: column; width: 100%; height: 660px;
-      overflow: hidden; border: 10px solid var(--ink); border-radius: 40px;
+      overflow: hidden; border: 5px solid var(--ink); border-radius: 44px;
       background: var(--paper); box-shadow: 0 18px 40px rgb(36 28 19 / 16%), 0 2px 6px rgb(36 28 19 / 10%);
     }
     .phone::before {
-      content: ""; position: absolute; top: 5px; left: 50%; transform: translateX(-50%);
-      width: 64px; height: 11px; border-radius: 999px; background: var(--ink);
+      content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      width: 64px; height: 13px; border-radius: 999px; background: var(--ink);
     }
     .phone-display { display: flex; flex: 1; flex-direction: column; min-height: 0; }
     .ios-status {
       display: flex; flex-shrink: 0; align-items: center; justify-content: space-between;
-      padding: 16px 28px 6px 28px;
+      padding: 10px 24px 6px; font-size: 12px; font-weight: 800;
     }
     .ios-icons { display: flex; align-items: center; gap: 4px; }
     .phone svg { display: block; max-width: 100%; max-height: 100%; }
+    .phone .app-icon {
+      flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor;
+      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .phone .trial svg { width: 16px; height: 16px; }
     .phone-top {
       display: flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 7px;
-      padding: 21px 0 6px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .17em;
+      padding: 6px 0 5px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .17em;
     }
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.5s ease-out 3; }
     .phone-tabs {
       display: grid; flex-shrink: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px;
-      margin: 0 12px 9px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream);
+      margin: 0 12px 7px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream);
     }
     .phone-tabs button { min-height: 34px; padding: 4px 2px; border: 0; border-radius: 8px; background: transparent; font-size: 12px; font-weight: 800; }
-    .phone-tabs [aria-selected="true"] { background: var(--accent); }
-    .phone-screen { position: relative; flex: 1; min-height: 0; background: var(--cream); }
-    .phone-screen iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--cream); }
-    .cabinet-loading { position: absolute; inset: 0 0 auto; margin: 12px; color: var(--muted); font-size: 12px; text-align: center; }
+    .phone-tabs [aria-selected="true"] { background: var(--accent); color: #fff; }
+    .phone-screen { flex: 1; min-height: 0; overflow: hidden; padding: 0 12px 14px; background: var(--cream); }
+    .phone-screen:focus-visible { outline-offset: -3px; }
+    .phone-photo { display: block; width: 100%; height: 92px; object-fit: cover; border-radius: 12px 12px 0 0; }
+    @media (max-width: 359px) { #screen-salon .phone-photo { height: 80px; } }
+    .phone-photo--master { height: 170px; object-position: center 30%; }
+    .phone-body {
+      position: relative; margin-top: -8px; padding: 10px;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--paper);
+    }
+    .salon-name { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.15; }
+    .rating {
+      flex: none; padding: 2px 7px; border-radius: 999px; background: var(--cream);
+      border: 1px solid var(--line); font-size: 11px; font-weight: 800;
+    }
+    .rating span { color: var(--gold); }
+    .address { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .booking { display: grid; gap: 8px; margin-top: 8px; }
+    .booking fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+    .booking legend { padding: 0; margin-bottom: 5px; font-size: 13px; font-weight: 800; }
+    .services, .masters { display: grid; gap: 5px; }
+    .service, .master {
+      display: flex; align-items: center; gap: 6px; min-height: 33px; padding: 4px 8px;
+      border: 1px solid var(--line); border-radius: 8px; font-size: 12px; font-weight: 750; line-height: 1.25;
+    }
+    label.service, .master { cursor: pointer; }
+    .service:has(input:checked), .master:has(input:checked) { background: var(--tint); border-color: var(--accent); }
+    .master:has(input:checked) { box-shadow: inset 0 0 0 1px var(--accent); }
+    .service input, .master input { flex: none; accent-color: var(--accent); width: 14px; height: 14px; margin: 0; }
+    .master img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; object-position: center 28%; }
+    .service strong { margin-left: auto; white-space: nowrap; }
+    .service small { color: var(--muted); font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .slots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
+    .slot { position: relative; display: grid; }
+    .slot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .slot span {
+      display: grid; place-items: center; min-height: 34px; padding: 4px; border: 1px solid var(--line);
+      border-radius: 8px; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
+    }
+    .slot input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .slot input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 1px; }
+    @media (forced-colors: active) {
+      .slot input:checked + span, .phone-tabs [aria-selected="true"] { border: 2px solid Highlight; color: Highlight; }
+    }
+    .booking .button { width: 100%; min-height: 42px; padding-block: 6px; }
+    .success { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 100%; padding-block: 16px; text-align: center; }
+    .success h2 { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.2; }
+    .success p { margin: 0; font-size: 14px; }
+    .success-icon {
+      display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 4px;
+      border-radius: 50%; background: var(--accent); color: #fff; font-size: 29px; font-weight: 800;
+    }
+    .booking-summary { font-weight: 800; }
+    .success .reminder, .success .demo-disclaimer { color: var(--muted); font-size: 12px; }
+    .reset {
+      min-height: 44px; padding: 7px 12px; border: 0; background: transparent;
+      font-size: 12px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .cabinet { display: flex; flex-direction: column; gap: 5px; }
+    .cabinet-brand { font-size: 16px; font-weight: 800; }
+    .cabinet-brand span { color: var(--accent); }
+    .trial { align-self: flex-start; margin: 0; padding: 4px 8px; border-radius: 999px; background: var(--tint); font-size: 11px; font-weight: 800; }
+    .cabinet-header, .trial { display: flex; align-items: center; gap: 6px; }
+    .cabinet-header { justify-content: space-between; }
+    .stat-icon {
+      position: absolute; top: 5px; right: 5px; display: grid; place-items: center;
+      width: 23px; height: 23px; border-radius: 7px; background: var(--tint); color: var(--accent);
+    }
+    .stat-icon .app-icon { width: 15px; height: 15px; }
+    .cabinet-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; }
+    .cabinet-stats > div { position: relative; padding: 6px 7px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
+    .cabinet-stats dt { min-height: 2.2em; padding-right: 24px; color: var(--muted); font-size: 10px; line-height: 1.1; font-weight: 800; }
+    .cabinet-stats dd { margin: 2px 0 0; font-size: 19px; font-weight: 800; line-height: 1.05; white-space: nowrap; }
+    .cabinet-stats dd small { display: block; font-size: 11px; font-weight: 400; line-height: 1.15; white-space: normal; }
+    .cabinet-nav {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; margin: auto 0 0;
+      padding: 4px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 10px; text-align: center;
+    }
+    .cabinet-nav li { position: relative; }
+    .cabinet-nav svg { margin: 0 auto 2px; }
+    .cabinet-nav [aria-current] { font-weight: 800; }
+    .nav-badge {
+      position: absolute; top: 0; left: calc(50% + 5px); min-width: 13px; padding: 0 2px;
+      border-radius: 8px; background: var(--tint); font-weight: 800;
+    }
+    .cabinet-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+    .cabinet-section-head h2 { margin: 0; font-size: 15px; font-weight: 800; }
+    .cabinet-section-head a { font-size: 11px; font-weight: 800; text-decoration: underline; }
+    .client-avatar {
+      display: grid; place-items: center; width: 23px; height: 23px;
+      border-radius: 50%; background: var(--tint); font-size: 9px; font-weight: 800;
+    }
+    .appointments { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+    .appointment {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 6px;
+      padding: 4px 6px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); font-size: 12px; line-height: 1.2;
+    }
+    .appointment time { font-weight: 800; font-variant-numeric: tabular-nums; }
+    .appointment small { display: block; color: var(--muted); font-size: 11px; }
+    .appointment .price { white-space: nowrap; }
+    .appointment-status { display: inline-block; padding: 1px 4px; border-radius: 5px; background: var(--cream); font-size: 10px; font-weight: 800; }
+    .appointment--pending { background: var(--tint); }
+    .request-actions { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 5px; }
+    .request-actions .button { min-height: 28px; padding: 4px 6px; border-radius: 7px; font-size: 11px; }
+    .request-actions .decline { background: var(--paper); border-color: var(--line); color: var(--ink); }
+    .request-actions .decline:hover { border-color: var(--ink); }
+    .cabinet-message { margin: 0; font-size: 11px; }
+    .cabinet-entry .button {
+      width: 100%; min-height: 36px; padding: 5px 8px; border-color: var(--accent);
+      background: transparent; color: var(--ink); font-size: 12px;
+    }
+    .cabinet-entry .button:hover { background: var(--tint); }
+    .phone .button:disabled { background: var(--tint); color: var(--muted); cursor: not-allowed; }
     .home-indicator {
       position: absolute; inset: auto 0 5px; width: 92px; height: 4px; margin-inline: auto;
       border-radius: 999px; background: var(--ink); pointer-events: none;
-    }
-    @media (forced-colors: active) {
-      .phone-tabs [aria-selected="true"] { border: 2px solid Highlight; color: Highlight; }
     }
     @keyframes pulse { from { box-shadow: 0 0 0 0 var(--accent); } to { box-shadow: 0 0 0 6px transparent; } }
     .marquee { display: flex; overflow: hidden; align-items: stretch; background: var(--accent); }
@@ -174,6 +290,118 @@
       .marquee-list li { gap: 13px; }
       .marquee-list li:last-child::after { content: none; }
     }
+    .full-section, .full-footer { --soft: #fcebdf; --border: #e3d5c0; --gold: #f3c14e; --accent-text: #a74117; }
+    .full-section { padding-block: 64px; border-top: 1px solid rgb(243 193 78 / 40%); }
+    .full-section > .shell, .full-footer > .shell { max-width: 1160px; }
+    .full-section .full-title { margin: 0; font: 700 clamp(38px, 4.6vw, 58px)/1.1 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+    .full-title em { color: var(--accent-text); font-weight: 600; }
+    .full-kicker { margin: 0 0 14px; color: var(--accent-text); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .full-split { display: grid; align-items: center; gap: clamp(24px, 5vw, 76px); }
+    .full-three { display: grid; gap: clamp(14px, 1.7vw, 24px); margin: clamp(24px, 3vw, 42px) 0 0; padding: 0; list-style: none; }
+    .full-card { margin: 0; padding: clamp(18px, 2vw, 28px); border: 1px solid var(--border); border-radius: 24px; background: #fff; }
+    .full-card h3 { margin: 0; font: 700 clamp(20px, 2vw, 25px)/1.2 var(--display); }
+    .full-card h3 + p { margin: 7px 0 0; }
+    .full-card p, .pricing-note, .faq-list p, .feature-list p { color: var(--muted); }
+    .full-checks, .feature-list, .day-list { margin: 0; padding: 0; list-style: none; }
+    .full-checks { display: grid; gap: 8px; margin-top: 18px; }
+    .full-checks li { position: relative; padding-left: 22px; }
+    .full-checks li::before { content: ""; position: absolute; left: 2px; top: .42em; width: .55em; height: .34em; border: solid var(--accent); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+    .full-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--accent-text); font-size: 14px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+    .full-link:hover, .footer-links a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+    .chat-stack { position: relative; display: grid; align-content: start; justify-items: start; gap: 12px; height: 440px; padding: clamp(22px, 3vw, 38px); overflow: hidden; border-radius: 28px; background: var(--soft); }
+    .cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .chat-message { margin: 0; padding: 10px 14px; border-radius: 15px 15px 15px 3px; background: #fff; box-shadow: 0 5px 18px rgb(36 28 19 / 22%); font-weight: 800; transform: rotate(-3deg); }
+    .chat-message:nth-of-type(2) { margin-left: 8%; transform: rotate(3deg); }
+    .chat-message:nth-of-type(3) { margin-left: 3%; transform: rotate(-2deg); }
+    .chat-unread { position: absolute; right: 20px; bottom: 20px; margin: 0; padding: 8px 14px; border-radius: 999px; background: var(--accent-text); color: #fff; font-size: 13px; font-weight: 800; }
+    .step-card { padding: 0; }
+    .step-photo { position: relative; }
+    .step-photo img { display: block; width: 100%; height: 150px; border-radius: 24px 24px 0 0; object-fit: cover; }
+    .step-photo--master img { object-position: center 27%; }
+    .step-number { position: absolute; bottom: -22px; left: 24px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--ink); font: 700 24px/1 var(--display); }
+    .step-body { padding: 38px 24px 26px; }
+    .full-section.editorial-break { position: relative; display: grid; place-items: center; height: 500px; padding-block: 0; overflow: hidden; background: var(--ink); color: var(--cream); text-align: center; }
+    .editorial-break::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(36 28 19 / 8%), rgb(36 28 19 / 0%)); }
+    .break-copy { position: relative; z-index: 1; width: min(calc(100% - 32px), 900px); text-shadow: 0 1px 3px var(--ink), 0 2px 12px var(--ink); }
+    .break-copy::before {
+      content: ""; position: absolute; z-index: -1; inset: -60px -36px; pointer-events: none;
+      background: linear-gradient(transparent, rgb(36 28 19 / 56%) 60px calc(100% - 60px), transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 70px calc(100% - 70px), transparent);
+    }
+    .break-copy h2 { max-width: 25ch; margin: 0 auto; font: 700 clamp(29px, 5vw, 44px)/1.12 var(--display); text-wrap: balance; }
+    .break-stats { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; font-size: 14px; font-weight: 800; }
+    .break-stats li { display: flex; align-items: center; gap: 16px; }
+    .break-stats li + li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+    #features { background: linear-gradient(180deg, #fdf3e7, #fbf7f1); }
+    .day-card { position: relative; min-width: 0; margin-bottom: 16px; padding-bottom: 62px; font: 400 16px/1.3 "Nunito Sans", system-ui, sans-serif; box-shadow: 0 20px 56px rgb(36 28 19 / 13%), 0 4px 14px rgb(36 28 19 / 5%); }
+    .day-notification { position: absolute; right: -16px; bottom: -16px; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 8px); padding: 10px 12px; border: 1px solid var(--border); border-radius: 14px; background: #fff; box-shadow: 0 10px 26px rgb(36 28 19 / 13%); font: 800 13px/1.3 var(--ui); }
+    .day-notification small { display: block; margin-top: 3px; color: var(--muted); font-weight: 600; }
+    .day-notification .feature-icon { flex: none; }
+    .day-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 14px; }
+    .day-head strong { font-size: 21px; font-weight: 800; }
+    .day-head span { padding: 3px 10px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 800; }
+    .day-list { display: grid; gap: 7px; }
+    .day-list li { display: grid; grid-template-columns: 3em 1fr; align-items: center; gap: 8px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; background: var(--cream); }
+    .day-list time { font-weight: 800; font-variant-numeric: tabular-nums; }
+    .day-list .day-free { border-color: var(--accent); background: var(--soft); box-shadow: inset 0 0 14px rgb(243 193 78 / 30%); }
+    .day-free strong::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--gold); vertical-align: .08em; }
+    .feature-list { margin-top: 18px; }
+    .feature-list li { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 14px; padding-block: 13px; }
+    .feature-list li + li { border-top: 1px solid var(--border); }
+    .feature-list h3 { margin: 0; font: 800 16px/1.25 var(--ui); }
+    .feature-list p { margin: 3px 0 0; font-size: 14px; }
+    .feature-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--soft); color: var(--accent-text); }
+    .feature-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .review-card { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 32px; }
+    .review-card blockquote { margin: 0; }
+    .review-card blockquote::before { content: "“" / ""; display: block; color: var(--gold); font: 700 48px/.85 var(--display); }
+    .review-person { display: flex; align-items: center; gap: 14px; }
+    .review-person small { display: block; color: var(--muted); }
+    .review-avatar { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 50%; outline: 2px solid var(--gold); outline-offset: 2px; background: var(--soft); color: var(--accent-text); font-weight: 800; }
+    .plan-featured { border-color: var(--gold); background: var(--ink); color: var(--cream); }
+    .plan-featured .plan-note { color: #cbb99f; }
+    .plan-featured .full-checks li::before { border-color: var(--gold); }
+    .plan-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+    .plan-badge { padding: 4px 9px; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 800; }
+    .plan-card .plan-price { margin: 12px 0 4px; color: var(--ink); font: 700 clamp(34px, 3.2vw, 46px)/1 var(--display); }
+    .plan-featured .plan-price { color: var(--gold); }
+    .plan-price small { font: 700 14px/1 var(--ui); }
+    .plan-note { margin: 0; font-size: 14px; }
+    .plan-card .full-checks { font-size: 14px; }
+    .comparison { margin: 14px 0 0; padding: 13px 16px; border: 1px solid var(--border); border-radius: 12px; background: #fff; font-size: 14px; }
+    .comparison span { white-space: nowrap; }
+    .comparison strong { color: var(--accent-text); font-weight: 800; }
+    .pricing-note { margin: 10px 0 0; font-size: 13px; }
+    .faq-layout { display: grid; gap: 18px; }
+    .faq-list { border-top: 1px solid var(--border); }
+    .faq-list details { border-bottom: 1px solid var(--border); }
+    .faq-list summary { display: grid; grid-template-columns: 1fr 18px; align-items: center; gap: 12px; min-height: 48px; padding: 11px 3px; list-style: none; cursor: pointer; font-weight: 800; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: ""; justify-self: center; width: 8px; height: 8px; border: solid var(--accent-text); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .faq-list details[open] summary::after { transform: rotate(225deg); }
+    .faq-list p { margin: 0 24px 14px 3px; }
+    .full-cta { padding: clamp(36px, 5vw, 66px) clamp(24px, 4vw, 46px); border-radius: 24px; outline: 1px solid rgb(243 193 78 / 50%); outline-offset: -12px; background: radial-gradient(ellipse at top, rgb(243 193 78 / 15%), transparent 68%), var(--ink); color: var(--cream); text-align: center; }
+    .full-cta p { max-width: 52ch; margin: 13px auto 20px; }
+    .full-cta .button { padding-inline: 12px; font-size: 19px; }
+    .full-cta .button:hover { border-color: currentColor; }
+    .full-cta .button:focus-visible { outline-color: var(--cream); }
+    .full-footer { border-top: 1px solid var(--border); padding-block: 20px; }
+    .footer-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 3px 18px; font-size: 13px; font-weight: 800; }
+    .footer-links a { display: grid; align-items: center; min-height: 32px; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+    .full-footer p { width: 100%; margin: 0; color: var(--muted); font-size: 12px; }
+    @media (min-width: 820px) {
+      .full-section { padding-block: 110px; }
+      .full-split { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+      .full-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .faq-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; }
+    }
+    @media (max-width: 819px) {
+      .full-section.editorial-break { height: 340px; }
+      .break-stats, .break-stats li { flex-direction: column; gap: 8px; }
+      .break-stats { max-width: 34ch; margin-inline: auto; }
+      .day-card { margin-right: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -181,10 +409,10 @@
     <div class="shell header-row">
       <a class="brand" href="https://xn--90abh0bcbcr.online/">СВОБОДНО<span class="brand-dot">.</span><span>online</span></a>
       <nav class="site-nav" aria-label="Основная навигация">
-        <a href="https://xn--90abh0bcbcr.online/#how">Как это работает</a>
-        <a href="https://xn--90abh0bcbcr.online/#features">Возможности</a>
+        <a href="#how">Как это работает</a>
+        <a href="#features">Возможности</a>
         <a href="#demo">Демо</a>
-        <a href="https://xn--90abh0bcbcr.online/#support">Тарифы</a>
+        <a href="#pricing">Тарифы</a>
         <a href="https://xn--90abh0bcbcr.online/#clients">Клиентам</a>
       </nav>
       <div class="header-actions">
@@ -221,21 +449,150 @@
               <button type="button" role="tab" id="tab-cabinet" aria-controls="screen-cabinet" aria-selected="false" tabindex="-1" disabled>Кабинет</button>
             </div>
 
-            <section class="phone-screen" id="screen-showcase" role="tabpanel" aria-labelledby="tab-showcase" hidden>
-              <iframe title="Демо-витрина мастера" data-src="https://xn--90abh0bcbcr.online/test-master" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+            <section class="phone-screen" id="screen-showcase" role="tabpanel" aria-labelledby="tab-showcase" tabindex="0" hidden>
+              <div class="booking-panel">
+                <img class="phone-photo phone-photo--master" src="assets/master_nails.webp" alt="Анна, мастер ногтевого сервиса" loading="lazy">
+                <div class="phone-body">
+                  <h2 class="salon-name">Анна</h2>
+                  <p class="address"><span class="rating" aria-label="Рейтинг 4,8 из 5" role="img">★ 4.8</span> Ногтевой сервис · Екатеринбург</p>
+                  <form class="booking" aria-label="Демо записи с витрины">
+                    <input type="hidden" name="master" value="Анна">
+                    <fieldset>
+                      <legend>Ближайшее время · сегодня</legend>
+                      <div class="slots">
+                        <label class="slot"><input type="radio" name="time" value="10:30"><span>10:30</span></label>
+                        <label class="slot"><input type="radio" name="time" value="12:00"><span>12:00</span></label>
+                        <label class="slot"><input type="radio" name="time" value="14:30" checked><span>14:30</span></label>
+                        <label class="slot"><input type="radio" name="time" value="16:45"><span>16:45</span></label>
+                      </div>
+                    </fieldset>
+                    <fieldset>
+                      <legend>Услуги</legend>
+                      <div class="services">
+                        <label class="service"><input type="radio" name="service" value="Маникюр" checked><span>Маникюр <small>· 60 мин</small></span><strong>1 800 ₽</strong></label>
+                        <label class="service"><input type="radio" name="service" value="Маникюр с гель-лаком"><span>Маникюр с гель-лаком <small>· 90 мин</small></span><strong>2 200 ₽</strong></label>
+                      </div>
+                    </fieldset>
+                    <button class="button" type="submit" disabled>Записаться</button>
+                  </form>
+                  <noscript><p class="address">Чтобы попробовать запись, включите JavaScript.</p></noscript>
+                </div>
+              </div>
             </section>
-            <section class="phone-screen" id="screen-salon" role="tabpanel" aria-labelledby="tab-salon">
-              <iframe title="Демо-витрина салона" src="https://xn--90abh0bcbcr.online/demo-salon" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+
+            <section class="phone-screen" id="screen-salon" role="tabpanel" aria-labelledby="tab-salon" tabindex="0">
+              <div class="booking-panel">
+                <img class="phone-photo" src="assets/demo_salon.jpg" alt="Интерьер салона с зеркалами и креслами" fetchpriority="high">
+                <div class="phone-body">
+                  <h2 class="salon-name">Салон «Василёк»</h2>
+                  <p class="address"><span class="rating" aria-label="Рейтинг 4,8 из 5" role="img">★ 4.8</span> Екатеринбург, ул. Малышева, 12</p>
+                  <form class="booking" aria-label="Демо записи в салон">
+                    <fieldset>
+                      <legend>Мастера</legend>
+                      <div class="masters">
+                        <label class="master"><input type="radio" name="master" value="Анна"><img src="assets/master_nails.webp" alt=""><span>Анна</span></label>
+                        <label class="master"><input type="radio" name="master" value="Мария" checked><img src="assets/master_hair.webp" alt=""><span>Мария</span></label>
+                        <label class="master"><input type="radio" name="master" value="Лука"><img src="assets/master_barber.webp" alt=""><span>Лука</span></label>
+                      </div>
+                    </fieldset>
+                    <fieldset>
+                      <legend>Услуги</legend>
+                      <div class="services">
+                        <label class="service"><input type="radio" name="service" value="Женская стрижка" checked><span>Женская стрижка <small>· 60 мин</small></span><strong>2 500 ₽</strong></label>
+                        <label class="service"><input type="radio" name="service" value="Маникюр с покрытием"><span>Маникюр с покрытием <small>· 90 мин</small></span><strong>1 800 ₽</strong></label>
+                      </div>
+                    </fieldset>
+                    <fieldset>
+                      <legend>Ближайшее время · сегодня</legend>
+                      <div class="slots">
+                        <label class="slot"><input type="radio" name="time" value="10:30"><span>10:30</span></label>
+                        <label class="slot"><input type="radio" name="time" value="12:00" checked><span>12:00</span></label>
+                        <label class="slot"><input type="radio" name="time" value="14:30"><span>14:30</span></label>
+                        <label class="slot"><input type="radio" name="time" value="16:45"><span>16:45</span></label>
+                      </div>
+                    </fieldset>
+                    <button class="button" type="submit" disabled>Записаться</button>
+                  </form>
+                </div>
+              </div>
             </section>
-            <section class="phone-screen" id="screen-cabinet" role="tabpanel" aria-labelledby="tab-cabinet" hidden>
-              <iframe title="Демо-кабинет" name="cabinetFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
-              <p class="cabinet-loading" role="status">Открываем демо-кабинет…</p>
-              <form id="cabinet-entry" method="POST" action="https://xn--90abh0bcbcr.online/api/demo/enter" target="cabinetFrame" hidden></form>
+
+            <section class="phone-screen cabinet" id="screen-cabinet" role="tabpanel" aria-labelledby="tab-cabinet" tabindex="0" hidden>
+              <div class="cabinet-header">
+                <div class="cabinet-brand">СВОБОДНО<span>.online</span></div>
+                <span aria-hidden="true">•••</span>
+              </div>
+              <p class="trial"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13m0-13H8.5A2.5 2.5 0 1 1 11 5.5zm0 0h3.5A2.5 2.5 0 1 0 13 5.5z"/></svg>30 дней в подарок: осталось 30 дней</p>
+              <dl class="cabinet-stats">
+                <div>
+                  <dt><span class="stat-icon"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zm0 5h16M8 3v4m8-4v4m-8 7h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></span>СЕГОДНЯ</dt>
+                  <dd><strong id="booking-count" aria-live="polite">3</strong><small>2 в работе</small></dd>
+                </div>
+                <div>
+                  <dt><span class="stat-icon"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12V7H5a2 2 0 0 1 0-4h13v4M3 5v14a2 2 0 0 0 2 2h15v-5m0-4h-5a2 2 0 0 0 0 4h6v-4z"/></svg></span>ВЫРУЧКА · 30 ДНЕЙ</dt>
+                  <dd><strong>29 100 ₽</strong><small>11 записей</small></dd>
+                </div>
+                <div>
+                  <dt><span class="stat-icon"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-2 7-3 9h18c-1-2-3-3-3-9m-8 12a2 2 0 0 0 4 0"/></svg></span>НОВЫЕ ЗАПИСИ</dt>
+                  <dd><strong id="pending-count" aria-live="polite">2</strong><small id="pending-label">ждут подтверждения</small></dd>
+                </div>
+                <div>
+                  <dt><span class="stat-icon"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m1-12 5 5m0-5-5 5"/></svg></span>ОТМЕНЫ И НЕЯВКИ</dt>
+                  <dd><strong>17%</strong><small>недополучено 13 700 ₽</small></dd>
+                </div>
+              </dl>
+              <div class="cabinet-section-head">
+                <h2 id="cabinet-today">Записи на сегодня</h2>
+                <a href="#cabinet-appointments">Все записи <span aria-hidden="true">›</span></a>
+              </div>
+              <ul class="appointments" id="cabinet-appointments" aria-labelledby="cabinet-today" tabindex="-1">
+                <li class="appointment">
+                  <span class="client-avatar" aria-hidden="true">ОМ</span>
+                  <div><strong>Ольга Миронова</strong><small><time datetime="10:00">10:00</time> · Балаяж</small><span class="appointment-status">Подтверждена</span></div>
+                  <strong class="price">8 500 ₽</strong>
+                </li>
+                <li class="appointment appointment--pending" id="new-request" aria-label="Новая заявка">
+                  <span class="client-avatar" aria-hidden="true">ДК</span>
+                  <div><strong>Дарья Ковалёва</strong><small><time datetime="13:30">13:30</time> · Маникюр с гель-лаком</small><span class="appointment-status" tabindex="-1">Новая</span></div>
+                  <strong class="price">2 200 ₽</strong>
+                  <div class="request-actions">
+                    <button class="button" id="confirm-request" type="button">Подтвердить</button>
+                    <button class="button decline" id="decline-request" type="button">Отклонить</button>
+                  </div>
+                </li>
+                <li class="appointment">
+                  <span class="client-avatar" aria-hidden="true">ЕС</span>
+                  <div><strong>Елена Смирнова</strong><small><time datetime="15:00">15:00</time> · Женская стрижка</small><span class="appointment-status">Подтверждена</span></div>
+                  <strong class="price">2 500 ₽</strong>
+                </li>
+              </ul>
+              <p class="cabinet-message" id="cabinet-message" tabindex="-1" hidden>Заявка отклонена</p>
+              <ul class="cabinet-nav" aria-label="Разделы кабинета (предпросмотр)">
+                <li aria-current="page"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3zm6 11v-8h6v8"/></svg>Сегодня</li>
+                <li><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zm0 5h16M8 3v4m8-4v4m-8 7h8m-8 3h5"/></svg><span class="nav-badge" id="pending-badge">2</span>Записи</li>
+                <li><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3"/></svg>Услуги</li>
+                <li><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg>График</li>
+                <li><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>Ещё</li>
+              </ul>
+              <form class="cabinet-entry" method="POST" action="https://xn--90abh0bcbcr.online/api/demo/enter" target="_blank" rel="noopener">
+                <button class="button" type="submit">Открыть настоящий демо-кабинет</button>
+              </form>
             </section>
+
+            <template id="booking-success">
+              <div class="success" hidden>
+                <span class="success-icon" aria-hidden="true">✓</span>
+                <h2 tabindex="-1">Вы записаны!</h2>
+                <p class="booking-summary"></p>
+                <p class="reminder">Напоминание придёт в Telegram за 2 часа</p>
+                <p class="demo-disclaimer">Это демо: записи и сообщения не отправляются.</p>
+                <button class="reset" type="button">Записать ещё раз</button>
+              </div>
+            </template>
             <span class="home-indicator" aria-hidden="true"></span>
           </div>
         </div>
-        <figcaption>Вкладки: витрина мастера · витрина салона · демо-кабинет</figcaption>
+        <figcaption>Всё на одном экране: вкладки сверху, листать не нужно</figcaption>
       </figure>
 
       <div class="actions">
@@ -276,7 +633,210 @@
       </div>
       <button type="button" id="marquee-toggle" aria-label="Пауза строки профессий" aria-pressed="false" aria-controls="marquee-track" hidden>Ⅱ</button>
     </div>
+
+    <section class="full-section" id="pain" aria-labelledby="pain-title">
+      <div class="shell full-split">
+        <div class="chat-stack" aria-label="Входящие сообщения">
+          <img class="cover-photo" src="assets/beauty_hair.webp" alt="" loading="lazy" decoding="async">
+          <p class="chat-message">А в субботу есть?</p>
+          <p class="chat-message">А после обеда свободно?</p>
+          <p class="chat-message">Вы про меня не забыли?</p>
+          <p class="chat-unread">23 непрочитанных</p>
+        </div>
+        <div>
+          <p class="full-kicker">01 · Знакомо?</p>
+          <h2 class="full-title" id="pain-title">Переписки съедают вечера. Запись может идти <em>сама</em></h2>
+          <ul class="full-checks">
+            <li>Клиент выбирает время сам, без вопросов вам в личные сообщения</li>
+            <li>Освободившееся окно уходит следующему из листа ожидания</li>
+            <li>Напоминание уходит клиенту само, в Telegram или ВКонтакте</li>
+          </ul>
+          <a class="full-link" href="https://xn--90abh0bcbcr.online/register">Создать кабинет бесплатно</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="full-section" id="how" aria-labelledby="how-title">
+      <div class="shell">
+        <p class="full-kicker">02 · Как это работает</p>
+        <h2 class="full-title" id="how-title">Три шага до записи <em>без переписок</em></h2>
+        <ol class="full-three" role="list">
+          <li class="full-card step-card">
+            <div class="step-photo"><img src="assets/beauty_nails.webp" alt="" loading="lazy" decoding="async"><span class="step-number" aria-hidden="true">1</span></div>
+            <div class="step-body"><h3>Создайте витрину</h3><p>Услуги, цены, фото и график. Пять минут, без программистов и дизайнеров.</p></div>
+          </li>
+          <li class="full-card step-card">
+            <div class="step-photo"><img src="assets/hero_salon.webp" alt="" loading="lazy" decoding="async"><span class="step-number" aria-hidden="true">2</span></div>
+            <div class="step-body"><h3>Поделитесь ссылкой</h3><p>В сторис, в чатах клиентов, QR-кодом на зеркало или на дверь.</p></div>
+          </li>
+          <li class="full-card step-card">
+            <div class="step-photo step-photo--master"><img src="assets/master_hair.webp" alt="" loading="lazy" decoding="async"><span class="step-number" aria-hidden="true">3</span></div>
+            <div class="step-body"><h3>Клиенты записываются сами</h3><p>Вы получаете уведомление и видите запись в кабинете. Всё.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="full-section editorial-break" aria-labelledby="break-title" style="background-image: linear-gradient(rgb(36 28 19 / 52%), rgb(36 28 19 / 28%)), url('assets/beauty_salon_wide.webp'); background-size: cover; background-position: center;">
+      <div class="shell break-copy">
+        <h2 id="break-title">Красивый бизнес заслуживает красивую запись</h2>
+        <ul class="break-stats" role="list">
+          <li>30 секунд — и клиент записан</li>
+          <li>0 ₽ на старте</li>
+          <li>24/7 витрина принимает клиентов, пока вы отдыхаете</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="full-section" id="features" aria-labelledby="features-title">
+      <div class="shell full-split">
+        <figure class="day-card full-card">
+          <figcaption class="day-head"><strong>Расписание</strong><span>Сегодня</span></figcaption>
+          <ul class="day-list" role="list">
+            <li><time datetime="10:00">10:00</time><span><strong>Елена</strong> · Балаяж</span></li>
+            <li><time datetime="11:30">11:30</time><span><strong>Ольга</strong> · Маникюр</span></li>
+            <li class="day-free"><time datetime="13:00">13:00</time><strong>свободно</strong></li>
+            <li><time datetime="14:30">14:30</time><span><strong>Дарья</strong> · Стрижка</span></li>
+          </ul>
+          <div class="day-notification">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-2 7-3 9h18c-1-2-3-3-3-9m-8 12a2 2 0 0 0 4 0"/></svg></span>
+            <div>Напоминание ушло клиенту<small>Telegram, за 2 часа до визита</small></div>
+          </div>
+        </figure>
+        <div>
+          <p class="full-kicker">03 · Что внутри</p>
+          <h2 class="full-title" id="features-title">Всё для <em>спокойной</em> работы</h2>
+          <ul class="feature-list" role="list">
+            <li>
+              <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-2 7-3 9h18c-1-2-3-3-3-9m-8 12a2 2 0 0 0 4 0"/></svg></span>
+              <div><h3>Напоминания клиентам</h3><p>В Telegram и ВКонтакте, канал выбирает клиент при записи.</p></div>
+            </li>
+            <li>
+              <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zm0 5h16M8 3v4m8-4v4m-7 8h6m-3-3v6"/></svg></span>
+              <div><h3>Окна заполняются сами</h3><p>Отменилась запись, окно уходит первому из листа ожидания.</p></div>
+            </li>
+            <li>
+              <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7"/></svg></span>
+              <div><h3>Клиенты возвращаются</h3><p>Сервис напомнит о повторном визите, когда придёт срок.</p></div>
+            </li>
+            <li>
+              <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg></span>
+              <div><h3>База клиентов</h3><p>История визитов, заметки и выручка по каждому клиенту, выгрузка в CSV.</p></div>
+            </li>
+            <li>
+              <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+              <div><h3>Без двойных записей</h3><p>Слоты считаются с длительностью услуги, накладок не бывает.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="full-section" id="reviews" aria-labelledby="reviews-title">
+      <div class="shell">
+        <p class="full-kicker">04 · Отзывы</p>
+        <h2 class="full-title" id="reviews-title">Мастера, которым стало <em>легче</em></h2>
+        <div class="full-three">
+          <figure class="full-card review-card">
+            <blockquote>Раньше после каждого клиента переписка: А в субботу есть? А после обеда? Сейчас отправляю ссылку, клиент выбирает сам. Освободились два вечера в неделю.</blockquote>
+            <figcaption class="review-person"><span class="review-avatar" aria-hidden="true">Е</span><span><strong>Елена</strong><small>парикмахер · Новосибирск</small></span></figcaption>
+          </figure>
+          <figure class="full-card review-card">
+            <blockquote>Сделал витрину, разместил ссылку в сторис. Через неделю с онлайн-записи пришли 8 новых клиентов.</blockquote>
+            <figcaption class="review-person"><span class="review-avatar" aria-hidden="true">А</span><span><strong>Артём</strong><small>барбер · Краснодар</small></span></figcaption>
+          </figure>
+          <figure class="full-card review-card">
+            <blockquote>Каждый третий клиент просто не приходил. Теперь за сутки приходит напоминание, и неявки почти прекратились.</blockquote>
+            <figcaption class="review-person"><span class="review-avatar" aria-hidden="true">О</span><span><strong>Ольга</strong><small>мастер маникюра · Воронеж</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="full-section" id="pricing" aria-labelledby="pricing-title">
+      <div class="shell">
+        <p class="full-kicker">05 · Тарифы</p>
+        <h2 class="full-title" id="pricing-title"><em>Честные</em> тарифы</h2>
+        <div class="full-three">
+          <article class="full-card plan-card">
+            <h3>Старт</h3>
+            <p class="plan-price">0 ₽</p>
+            <p class="plan-note">бесплатно и бессрочно</p>
+            <ul class="full-checks">
+              <li>Витрина и QR</li><li>Записи без ограничений</li><li>Уведомления мастеру</li><li>База клиентов</li><li>Портфолио до 10 фото</li>
+            </ul>
+          </article>
+          <article class="full-card plan-card plan-featured">
+            <div class="plan-heading"><h3>Мастер</h3><span class="plan-badge">Выбор мастеров</span></div>
+            <p class="plan-price">399 ₽<small>/мес</small></p>
+            <p class="plan-note">Всё из Старта +</p>
+            <ul class="full-checks">
+              <li>Напоминания клиентам</li><li>Напоминания о повторных визитах</li><li>Фото услуг</li><li>Портфолио до 20 фото</li><li>Отзывы с рейтингом</li>
+            </ul>
+          </article>
+          <article class="full-card plan-card">
+            <h3>Бизнес</h3>
+            <p class="plan-price">799 ₽<small>/мес</small></p>
+            <p class="plan-note">Всё из Мастера +</p>
+            <ul class="full-checks"><li>Команда без лимита мастеров</li><li>Расчёт зарплаты</li></ul>
+          </article>
+        </div>
+        <p class="comparison">Один мастер с напоминаниями клиентам: <span><strong>СВОБОДНО</strong> 399 ₽</span> · <span>DIKIDI от 1 540 ₽</span> · <span>YCLIENTS от 1 600 ₽</span></p>
+        <p class="pricing-note">Оплата картой по подписке, отмена в один клик. Первые 30 дней полный доступ в подарок.</p>
+      </div>
+    </section>
+
+    <section class="full-section" id="faq" aria-labelledby="faq-title">
+      <div class="shell faq-layout">
+        <div>
+          <p class="full-kicker">06 · Вопросы</p>
+          <h2 class="full-title" id="faq-title">Вопросы и <em>ответы</em></h2>
+        </div>
+        <div class="faq-list">
+          <details name="homepage-faq">
+            <summary>Это каталог? Меня покажут рядом с конкурентами?</summary>
+            <p>Нет. СВОБОДНО не каталог: ваша страница только про вас, чужих мастеров на ней нет, клиентов к конкурентам не уводят.</p>
+          </details>
+          <details name="homepage-faq">
+            <summary>Клиенту нужно что-то устанавливать или регистрироваться?</summary>
+            <p>Нет. Клиент открывает вашу ссылку, выбирает услугу и время. Два касания, без приложений и регистрации.</p>
+          </details>
+          <details name="homepage-faq">
+            <summary>А если у клиента нет Telegram?</summary>
+            <p>Напоминание уйдёт ВКонтакте, канал выбирает сам клиент при записи. Если нет ни того ни другого, напомните вручную из кабинета.</p>
+          </details>
+          <details name="homepage-faq">
+            <summary>Тариф Старт правда бесплатный навсегда?</summary>
+            <p>Да. Записи без ограничений, витрина и кабинет работают бессрочно. Платные тарифы добавляют напоминания клиентам и возврат на повторные визиты.</p>
+          </details>
+          <details name="homepage-faq">
+            <summary>Как отменить платную подписку?</summary>
+            <p>В один клик в кабинете. Доступ останется до конца оплаченного периода.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="full-section full-end" aria-labelledby="final-title">
+      <div class="shell full-cta">
+        <h2 class="full-title" id="final-title">Ваша витрина ждёт первого клиента</h2>
+        <p>Создайте кабинет за пять минут. Старт бесплатный и бессрочный, карта не нужна.</p>
+        <a class="button" href="https://xn--90abh0bcbcr.online/register">Создать кабинет бесплатно</a>
+      </div>
+    </section>
   </main>
+
+  <footer class="full-footer">
+    <div class="shell footer-row">
+      <a class="brand" href="https://xn--90abh0bcbcr.online/">СВОБОДНО<span class="brand-dot">.</span><span>online</span></a>
+      <nav class="footer-links" aria-label="Демонстрации">
+        <a href="https://xn--90abh0bcbcr.online/test-master">Демо-витрина мастера</a>
+        <a href="https://xn--90abh0bcbcr.online/demo-salon">Демо-витрина салона</a>
+        <a href="https://xn--90abh0bcbcr.online/#demo">Демо-кабинет</a>
+      </nav>
+      <p>СВОБОДНО.online — онлайн-запись для частных мастеров и салонов</p>
+    </div>
+  </footer>
 
   <div class="sticky-cta">
     <a class="button" href="https://xn--90abh0bcbcr.online/register">Создать кабинет бесплатно</a>
@@ -285,25 +845,12 @@
   <script>
     const tabs = [...document.querySelectorAll('.phone-tabs [role="tab"]')];
 
-    let cabinetStarted = false;
-
     function selectTab(selected) {
       for (const tab of tabs) {
         const active = tab === selected;
         tab.setAttribute('aria-selected', active);
         tab.tabIndex = active ? 0 : -1;
         document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
-      }
-
-      const panel = document.getElementById(selected.getAttribute('aria-controls'));
-      const frame = panel.querySelector('iframe');
-      if (frame.dataset.src && !frame.hasAttribute('src')) {
-        frame.src = frame.dataset.src;
-      } else if (frame.name === 'cabinetFrame' && !cabinetStarted) {
-        cabinetStarted = true;
-        const loading = panel.querySelector('.cabinet-loading');
-        frame.addEventListener('load', () => { loading.hidden = true; }, { once: true });
-        panel.querySelector('form').submit();
       }
     }
 
@@ -325,6 +872,71 @@
       });
     });
 
+    const successTemplate = document.querySelector('#booking-success');
+    for (const form of document.querySelectorAll('.booking')) {
+      const panel = form.closest('.booking-panel');
+      const screen = panel.parentElement;
+      const success = successTemplate.content.firstElementChild.cloneNode(true);
+      const summary = success.querySelector('.booking-summary');
+      const title = success.querySelector('h2');
+      summary.id = `${screen.id}-summary`;
+      title.setAttribute('aria-describedby', summary.id);
+      panel.after(success);
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        summary.textContent = [data.get('master'), data.get('service'), `сегодня в ${data.get('time')}`].filter(Boolean).join(' · ');
+        panel.hidden = true;
+        success.hidden = false;
+        title.focus({ preventScroll: true });
+      });
+
+      success.querySelector('.reset').addEventListener('click', () => {
+        form.reset();
+        success.hidden = true;
+        panel.hidden = false;
+        form.querySelector('input[type=radio]:checked').focus({ preventScroll: true });
+      });
+
+      form.querySelector('[type="submit"]').disabled = false;
+    }
+
+    const request = document.querySelector('#new-request');
+    const confirmRequest = document.querySelector('#confirm-request');
+    const declineRequest = document.querySelector('#decline-request');
+
+    function updatePendingCount() {
+      const pending = document.querySelector('#pending-count');
+      const remaining = Number(pending.textContent) - 1;
+      pending.textContent = remaining;
+      document.querySelector('#pending-badge').textContent = remaining;
+      document.querySelector('#pending-label').textContent = 'ждёт подтверждения';
+    }
+
+    confirmRequest.addEventListener('click', () => {
+      request.classList.remove('appointment--pending');
+      request.removeAttribute('aria-label');
+      request.querySelector('.request-actions').hidden = true;
+      const status = request.querySelector('.appointment-status');
+      status.textContent = 'Подтверждена';
+      document.querySelector('#booking-count').textContent = '4';
+      updatePendingCount();
+      status.focus({ preventScroll: true });
+    });
+
+    declineRequest.addEventListener('click', async () => {
+      confirmRequest.disabled = declineRequest.disabled = true;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        await request.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }).finished;
+      }
+      request.remove();
+      updatePendingCount();
+      const message = document.querySelector('#cabinet-message');
+      message.hidden = false;
+      if (!message.closest('.phone-screen').hidden) message.focus({ preventScroll: true });
+    });
+
     const marqueeToggle = document.querySelector('#marquee-toggle');
     const marquee = marqueeToggle.closest('.marquee');
     marqueeToggle.addEventListener('click', () => {
@@ -344,7 +956,7 @@
           observer.unobserve(target);
         }
       }, { threshold: .15 });
-      document.querySelectorAll('.actions, .note, .marquee').forEach((element) => observer.observe(element));
+      document.querySelectorAll('.actions, .note, .marquee, .full-section').forEach((element) => observer.observe(element));
     }
   </script>
 </body>
